@@ -2543,7 +2543,12 @@ async function init(m){
   ort.env.wasm.wasmPaths = m.wasmPaths;
   ort.env.wasm.numThreads = 1;
   N = m.nClasses; SZ = m.size;
-  sess = await ort.InferenceSession.create(m.modelUrl, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+  let src = m.modelUrl;
+  if (Array.isArray(src)){   // 큰 모델은 25MB 이하 조각으로 나눠 올림 (GitHub 웹 업로드 제한) → 받아서 이어붙임
+    const parts = await Promise.all(src.map(async u => { const r = await fetch(u); if (!r.ok) throw new Error('모델 조각 없음: ' + u.split('/').pop()); return new Uint8Array(await r.arrayBuffer()); }));
+    const buf = new Uint8Array(parts.reduce((n, a) => n + a.length, 0)); let o = 0; parts.forEach(a => { buf.set(a, o); o += a.length; }); src = buf;
+  }
+  sess = await ort.InferenceSession.create(src, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
   inName = sess.inputNames[0];
   // 워밍업
   await sess.run({ [inName]: new ort.Tensor('float32', new Float32Array(3 * SZ * SZ), [1, 3, SZ, SZ]) });
@@ -2598,7 +2603,8 @@ const $ = id => document.getElementById(id);
 const CFG = {
   ort: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.mjs',
   ortWasm: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/',
-  equipModel: 'equip.onnx', photoModel: 'equip_l.onnx', extModel: null,   // index.html과 같은 폴더 (탐지 모델)
+  equipModel: 'equip.onnx', photoModel: ['equip_l_1.onnx', 'equip_l_2.onnx'],   // 대형: 25MB 이하 두 조각
+  extModel: null,   // index.html과 같은 폴더 (탐지 모델)
   eqSize: 512, photoSize: 960, eqIntervalMs: 220, eqMinScore: 0.25,
   tfjs: 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js',
   coco: 'https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js',
@@ -2826,7 +2832,7 @@ function spawnDet(file, list){
       else if (m.type === 'det'){ const cb = eqWait.get(m.id); if (cb){ eqWait.delete(m.id); cb(m.boxes || []); } }
     };
     w.onerror = e => { clearTimeout(to); reject(new Error((e && e.message) || '탐지 워커 오류')); };
-    w.postMessage({type:'init', ortUrl:CFG.ort, wasmPaths:CFG.ortWasm, modelUrl:new URL(file, location.href).href, nClasses:list.length, size:CFG.eqSize});
+    w.postMessage({type:'init', ortUrl:CFG.ort, wasmPaths:CFG.ortWasm, modelUrl:Array.isArray(file) ? file.map(f => new URL(f, location.href).href) : new URL(file, location.href).href, nClasses:list.length, size:CFG.eqSize});
   });
 }
 function loadDetector(){
