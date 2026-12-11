@@ -1294,7 +1294,7 @@ function updateWeatherAlert(feel, wind, rain){
   <circle cx="60" cy="34" r="8" fill="#fff"/>
   <path d="M60 28v12M54 34h12" stroke="#FF7A00" stroke-width="3.2" stroke-linecap="round"/>
 </svg></span> 유안나 <span style="font-size:14px;color:#6a1b9a">유선 안전 나눔</span></h2>
-<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V48 · 우리 팀 안전 도우미 AI</div>
+<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V50 · 우리 팀 안전 도우미 AI</div>
 <div id="aiTabs"><button type="button" class="on" data-tab="form">📋 위험성 평가표</button><button type="button" data-tab="rec">📸 복구현장 위험성평가</button></div>
 <div class="form">
 
@@ -2336,7 +2336,7 @@ rfcRender();
   </section>
   <div class="jn-sec"><b>최근 기록</b><button type="button" class="jn-link" id="jnMore">전체 보기 ›</button></div>
   <div id="jnRecent"></div>
-  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V48</b></div>
+  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V50</b></div>
 </div>
 
 <div id="jnLog">
@@ -3217,10 +3217,11 @@ function handleDet(preds, t, vw){
       const k = p.class.slice(3); if (seenEq.has(k)) return; seenEq.add(k);
       const st = S.eq[k] || (S.eq[k] = {n:0, maxS:0, thumb:'', lastThumb:0});
       if (p.score >= 0.3) st.n++;
+      if (p.sure) st.ok = true;   // 사진 분석에서 확실히 확인된 항목 (예: 고소차 옆 아웃트리거)
       if (!S.photoMode && RC_CLS.has(k) && p.score >= 0.3 && p.score < 0.8 && !st.ok) recheck(p, k);
       if (p.score > st.maxS){
         st.maxS = p.score;
-        if (t - st.lastThumb > 800){ st.lastThumb = t; st.thumb = snapThumb(p.bbox, WEAK.has(p.class)); }
+        if (t - st.lastThumb > 800){ st.lastThumb = t; st.thumb = snapThumb(p.bbox, WEAK.has(p.class) && !p.sure); }
       }
       return;
     }
@@ -3381,7 +3382,7 @@ function buildFindings(live){
   if (eqOK) EQ.forEach(e => {
     if (!e.k) return; const st = S.eq[e.k]; if (!st || !st.n) return;
     let level, once = false, ok = false;
-    if (S.photoMode) level = (st.n >= 2 && st.maxS >= 0.35) || st.maxS >= 0.45 ? 'high' : 'low';
+    if (S.photoMode){ level = (st.n >= 2 && st.maxS >= 0.35) || st.maxS >= 0.45 ? 'high' : 'low'; ok = !!st.ok; }
     else {   // 스캔: 여러 장면에서 반복해서 보인 것만 확정, 한 번만 스친 건 의심
       if (st.no >= 2 && !st.ok) return;                       // 대형 모델이 두 번 아니라고 함 → 뺌
       level = st.ok || (st.n >= 3 && st.maxS >= 0.4) || (st.n >= 2 && st.maxS >= 0.7) ? 'high' : 'low';
@@ -3490,6 +3491,12 @@ function showFindings(){
   let html = '';
   if (clipErr) html += '<div class="ai-warn">장면분석 모델을 불러오지 못해 <b>차량 감지 결과만</b> 표시합니다. (' + esc(clipErr).slice(0, 80) + ')</div>';
   if (!lastFindings.length) html += '<div class="ai-none">감지된 위험요소가 없습니다. 직접 확인 후 작성하세요.</div>';
+  { const fk = k => lastFindings.some(f => f.key === k), eqd = {};
+    Object.keys(S.eq || {}).forEach(k => { if (S.eq[k] && S.eq[k].n >= 1) eqd[k] = 1; });
+    lastFindings.forEach(f => { if (f.key.startsWith('o_')) eqd[f.key.slice(2)] = 1; });
+    const mh = fk('o_manhole'), mhWork = fk('s_mh_work') || (mh && (eqd.blower || eqd.gasdet));
+    html += missHtml(annaMissing({eq:eqd, person:S.maxPersons || 0, road:fk('s_road_center') || fk('s_road_edge') || fk('s_narrow') || !!S.nearVeh || fk('traffic'),
+      roadCenter:fk('s_road_center'), narrow:fk('s_narrow'), mhWork, dark:false})); }
   html += lastFindings.map((f, i) => {
     const mp = f.maps.length ? '→ ' + f.maps.map(labelOf).join(' · ') : (f.danger ? '→ 추가 위험요인: ' + f.danger : '참고 정보');
     const tag = f.weak ? '<span class="ai-tag w">의심·참고</span>' : f.info ? '<span class="ai-tag i">' + (f.key === 'o_cones' ? '안전시설' : '참고') + '</span>' : f.level === 'high' ? '<span class="ai-tag h">감지</span>' : '<span class="ai-tag l">확인필요</span>';
@@ -3767,9 +3774,9 @@ function recDrawPhoto(p, cv, withBoxes){
   if (!withBoxes || !p.boxes) return;
   const lw = Math.max(3, c.width / 300); ctx.lineWidth = lw; ctx.font = 'bold ' + Math.round(lw * 7) + 'px sans-serif';
   p.boxes.forEach(b => {
-    const wk = WEAK.has(b.cls); const col = wk ? '#FFC400' : b.cls.startsWith('eq_') ? '#ff9100' : (b.cls === 'person' ? '#40c4ff' : '#ff5252');
+    const wk = WEAK.has(b.cls) && !b.sure; const col = wk ? '#FFC400' : b.cls.startsWith('eq_') ? '#ff9100' : (b.cls === 'person' ? '#40c4ff' : '#ff5252');
     ctx.setLineDash(wk ? [lw * 4, lw * 2.5] : []); ctx.strokeStyle = col; ctx.strokeRect(b.x, b.y, b.w, b.h); ctx.setLineDash([]);
-    const t = (KO[b.cls] || b.cls) + (wk ? '?' : ''); const tw = ctx.measureText(t).width + lw * 2;
+    const t = KO[b.cls] || b.cls; /* 물음표 없음: 애매한 항목은 노란 점선 박스로만 구분 */ const tw = ctx.measureText(t).width + lw * 2;
     ctx.fillStyle = col; ctx.fillRect(b.x, Math.max(0, b.y - lw * 9), tw, lw * 9);
     ctx.fillStyle = '#000'; ctx.fillText(t, b.x + lw, Math.max(lw * 7, b.y - lw * 2));
   });
@@ -3897,6 +3904,8 @@ async function recDetectTiled(c){
       for (let i = 0; i < d.length; i += 8){ const R = d[i], G = d[i + 1], B = d[i + 2]; n++; if (R > 150 && G < 140 && B < 120 && R - G > 60) o++; }
       return o / Math.max(1, n); } catch(e){ return 1; }
   };
+  const liftOK = keep.some(k => k.class === 'eq_bucket' && k.score >= 0.45);
+  keep.forEach(b => { b.sure = b.score >= 0.6 || (/^eq_(outrigger|opad)$/.test(b.class) && liftOK && b.score >= 0.5); });   // 확실: 물음표·의심 없이 표시
   return keep.filter(b => {
     if (b.score < (FIN_MIN[b.class] || 0)) return false;
     if (b.class === 'eq_tbanner' && chevron(b.bbox) < 0.03) return false;
@@ -3941,8 +3950,8 @@ async function recAnalyze(){
       if (detKind === 'yoloe'){
         const preds = await recDetectTiled(p.c);
         preds.filter(b => b.score >= (b.class.startsWith('eq_') ? 0.35 : b.class === 'person' ? 0.7 : 0.4)).forEach(b => {
-          p.boxes.push({cls:b.class, s:b.score, x:b.bbox[0], y:b.bbox[1], w:b.bbox[2], h:b.bbox[3]});
-          if (b.class.startsWith('eq_')){ const k = b.class.slice(3); agg.eq[k] = Math.max(agg.eq[k] || 0, b.score); }
+          p.boxes.push({cls:b.class, s:b.score, sure:!!b.sure, x:b.bbox[0], y:b.bbox[1], w:b.bbox[2], h:b.bbox[3]});
+          if (b.class.startsWith('eq_')){ const k = b.class.slice(3); agg.eq[k] = Math.max(agg.eq[k] || 0, b.score); if (b.sure) (agg.sure || (agg.sure = {}))[k] = 1; }
           else if (b.class === 'person') agg.person = Math.max(agg.person, 0);
         });
         { const c = mhCue(preds.filter(b => b.score >= 0.35)); if (c.open) agg.mhOpen = 1; if (c.cone) agg.mhCone = 1; }
@@ -3977,6 +3986,33 @@ async function recAnalyze(){
   btn.disabled = false;
 }
 let _rp = null; function resolvePathsOnce(){ return _rp || (_rp = resolvePaths()); }
+/* 안나가 못 찾은 안전조치: 현장 상황에 비해 사진에서 안 보이는 것 (없다고 단정하지 않고 확인 요청) */
+function annaMissing(c){
+  const h = k => !!c.eq[k], out = [];
+  const work = h('bucket') || h('excavator') || c.mhWork || c.person >= 1;
+  if (!work) return out;
+  if (c.road && !h('cones') && !h('robot') && !h('barrier')) out.push('컬러콘이 안 보여요 – 작업구간 설치 확인');
+  if (c.road && !h('sign') && !h('tbanner') && !h('robot')) out.push('입간판·안전표지가 안 보여요 – 작업 안내 표지 확인');
+  if ((c.roadCenter || c.narrow) && !h('baton') && !h('flag')) out.push('신호수가 안 보여요 – 차로 작업 시 신호수 배치 확인');
+  if (h('bucket')){
+    if (!h('outrigger')) out.push('아웃트리거가 안 보여요 – 전개 여부 확인');
+    else if (!h('opad')) out.push('받침대가 안 보여요 – 구형·사선형 아웃트리거는 받침대 필수');
+    if (!h('chock')) out.push('고임목이 안 보여요 – 바퀴 고임 확인');
+  }
+  if (c.person >= 1 && !h('helmet')) out.push('안전모가 안 보여요 – 작업자 착용 확인');
+  if (c.person >= 1 && !h('vest')) out.push('안전조끼가 안 보여요 – 작업자 착용 확인');
+  if (c.mhWork && !h('blower')) out.push('송풍기가 안 보여요 – 맨홀 환기 확인');
+  if (c.mhWork && !h('gasdet')) out.push('가스측정기가 안 보여요 – 산소·유해가스 측정 확인');
+  if (c.dark) out.push('사진이 어두워요 – 조명·경광등 확인');
+  return out;
+}
+function missHtml(list){
+  if (!list.length) return '';
+  return '<div class="anna-miss" style="margin:10px 0;padding:10px 12px;border-radius:10px;background:#FFF4E5;border:1.5px solid #FF9100;color:#5a3300;font-size:13.5px;line-height:1.55">' +
+    '<b style="display:block;margin-bottom:4px;color:#c25e00">⚠ 안나가 못 찾은 안전조치 (' + list.length + ')</b>' +
+    list.map(t => '· ' + esc(t)).join('<br>') +
+    '<div style="margin-top:4px;color:#8a6a40;font-size:12px">사진에 안 보인 것이라 실제로는 있을 수 있어요. 현장에서 확인하세요.</div></div>';
+}
 function recDraft(a){
   const env = [], fix = [];
   const add = (arr, t, on = true, weak = false) => { if (t && !arr.some(x => x.t === t)) arr.push({t, on: on && !weak, weak}); };
@@ -4036,10 +4072,10 @@ function recDraft(a){
   if (a.eq.ladder || a.eq.scissor || S_.rooftop) add(fix, '고소작업 안전대 착용 및 하부 통제');
   if (a.eq.bucket || a.eq.boom){
     add(fix, '고소작업차 작업반경 내 접근금지 및 버킷 내 안전대 체결');
-    if (a.eq.outrigger) add(fix, '아웃트리거 전개 확인' + (a.eq.opad ? ' · 받침대 설치 확인' : ' (받침대 설치 여부 확인 – 구형·사선형은 필수)'), true, true);
+    if (a.eq.outrigger) add(fix, '아웃트리거 전개 확인' + (a.eq.opad ? ' · 받침대 설치 확인' : ' (받침대 설치 여부 확인 – 구형·사선형은 필수)'), true, !(a.sure && a.sure.outrigger));
     else if (a.eq.opad) add(fix, '아웃트리거 받침대 설치 확인 (아웃트리거 전개 확인 필요)', true, true);
     else add(fix, '⚠ 아웃트리거 전개 필수 – 사진에서 확인 안 됨, 전개·받침대 설치 여부 확인');
-  } else if (a.eq.outrigger) add(fix, '아웃트리거 전개 확인' + (a.eq.opad ? ' · 받침대 설치 확인' : ''), true, true);
+  } else if (a.eq.outrigger) add(fix, '아웃트리거 전개 확인' + (a.eq.opad ? ' · 받침대 설치 확인' : ''), true, !(a.sure && a.sure.outrigger));
   if (a.eq.closure) add(fix, '접속작업 공간 확보 및 작업자 보호구 착용');
   if (a.eq.tower) add(fix, '철탑 승탑 시 안전대 체결 및 전자파 구역 확인');
   if (a.eq.rru) add(fix, '옥상 끝단 접근통제 및 안전대 체결');
