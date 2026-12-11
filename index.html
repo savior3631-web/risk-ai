@@ -1294,7 +1294,7 @@ function updateWeatherAlert(feel, wind, rain){
   <circle cx="60" cy="34" r="8" fill="#fff"/>
   <path d="M60 28v12M54 34h12" stroke="#FF7A00" stroke-width="3.2" stroke-linecap="round"/>
 </svg></span> 유안나 <span style="font-size:14px;color:#6a1b9a">유선 안전 나눔</span></h2>
-<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V42 · 우리 팀 안전 도우미 AI</div>
+<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V45 · 우리 팀 안전 도우미 AI</div>
 <div id="aiTabs"><button type="button" class="on" data-tab="form">📋 위험성 평가표</button><button type="button" data-tab="rec">📸 복구현장 위험성평가</button></div>
 <div class="form">
 
@@ -2336,7 +2336,7 @@ rfcRender();
   </section>
   <div class="jn-sec"><b>최근 기록</b><button type="button" class="jn-link" id="jnMore">전체 보기 ›</button></div>
   <div id="jnRecent"></div>
-  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V42</b></div>
+  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V45</b></div>
 </div>
 
 <div id="jnLog">
@@ -2627,7 +2627,7 @@ let selfHost = false;
 /* ---------- 위험요인 정의 (현장 튜닝 시 여기만 수정) ---------- */
 const SCENES = [
   {k:'road_center', label:'도로 중앙 차선/교차로', maps:['site_road_center','risk_traffic'],
-   p:['a photo taken standing in the middle of a busy multi-lane road with cars','a photo of a road intersection with traffic and crosswalks']},
+   p:['a photo taken standing in the middle of a busy multi-lane road with cars driving on both sides','a photo taken from the center of a busy road intersection full of moving cars']},
   {k:'road_edge', label:'도로 가장자리 차선', maps:['site_road_edge','risk_traffic'],
    p:['a photo of the edge of an asphalt road with lane markings and cars driving past','a photo of a roadside shoulder beside moving traffic lanes']},
   {k:'alley', label:'골목길/농로/비포장', maps:['site_alley'],
@@ -2641,7 +2641,7 @@ const SCENES = [
   {k:'slope', label:'비탈면/연약지반', maps:['site_soft_ground','risk_fall_over'],
    p:['a photo of a steep slope with rocks and soil','a photo of a hillside embankment']},
   {k:'site', label:null, maps:[], p:['a photo of a construction site with excavation and heavy equipment']},
-  {k:'other', label:null, maps:[], p:['a photo of a sidewalk','a photo of a parking lot','a photo of cars parked on a gravel lot',
+  {k:'other', label:null, maps:[], p:['a photo of a sidewalk','a photo of a pedestrian crosswalk seen from the sidewalk','a photo of a zebra crossing at a street corner','a photo taken standing on the sidewalk next to a road','a photo of a parking lot','a photo of cars parked on a gravel lot',
     'a photo of an unpaved parking area next to a construction site','a photo of parked cars in a row','a photo of a park with trees','a photo of a building entrance']}
 ];
 const OBJECTS = [
@@ -3352,7 +3352,10 @@ function buildFindings(live){
     const frac = st.n / nF, conf = st.psum / st.n;
     let level = (S.photoMode ? frac >= 0.3 : (st.n >= 2 && (frac >= 0.12 || st.n >= 4))) ? 'high' : 'low', why = (S.photoMode ? '사진 ' : '장면 ') + st.n + '/' + nF + (S.photoMode ? '장' : '프레임');
     // 도로 장면은 '주행 중' 차량이 확인되거나 장면 비중이 클 때만 자동 체크 (주차장·정차 차량 오인 방지)
-    if (!S.photoMode && (s.k === 'road_edge' || s.k === 'road_center') && level === 'high' && !(tfS.moving >= 1 || frac >= 0.35)){
+    // 도로 중앙은 주행 차량이 실제로 보일 때만 (횡단보도·빈 도로를 도로 중앙으로 보는 오판 방지)
+    if (!S.photoMode && s.k === 'road_center' && level === 'high' && !(tfS.moving >= 1)){
+      level = 'low'; why += ' · 주행차량 미확인';
+    } else if (!S.photoMode && s.k === 'road_edge' && level === 'high' && !(tfS.moving >= 1 || frac >= 0.35)){
       level = 'low'; why += tfS.parked ? ' · 정차 차량만 보여 확인필요' : ' · 주행차량 미확인';
     }
     out.push({key:'s_' + s.k, label:s.label, conf, level, thumb:kfThumb(st.best), maps:s.maps, why});
@@ -3362,6 +3365,11 @@ function buildFindings(live){
   const has = {};
   const indoor = S.sc.indoor.n / nF >= 0.5;
   const eqOK = detKind === 'yoloe' || detKind === 'demo';
+  { const bm = S.eq.boom, bu = S.eq.bucket, dg = ['excavator','crane','pump'].some(k => S.eq[k] && S.eq[k].n >= 2 && S.eq[k].maxS >= 0.4);
+    if (bm && bm.n >= 2 && bm.maxS >= 0.5 && !dg){   // 스캔: 포크레인·크레인 없이 붐만 보이면 고소작업차로 (현장 붐장비는 대부분 고소차)
+      if (!bu || !bu.n) S.eq.bucket = Object.assign({}, bm); else { bu.n += bm.n; bu.maxS = Math.max(bu.maxS, bm.maxS); if (!bu.thumb) bu.thumb = bm.thumb; }
+      bm.n = 0;
+    } }
   if (!S.photoMode && S.eq.bucket && S.eq.bucket.n >= 2 && S.eq.bucket.maxS >= 0.45){   // 스캔: 고소차가 확실하면 붐·차체 조각을 포크레인·롤러 등으로 본 것 제거 (사진 분석과 같은 규칙)
     ['boom','machine','loader','dump','crane','pump','roller','forklift'].forEach(k => { if (S.eq[k] && S.eq[k].maxS < 0.85) S.eq[k].n = 0; });
     if (S.eq.excavator && S.eq.excavator.maxS < S.eq.bucket.maxS + 0.15) S.eq.excavator.n = 0;
@@ -3770,8 +3778,47 @@ function recRender(){
     const x = document.createElement('button'); x.type = 'button'; x.textContent = '×';
     x.onclick = () => { REC.photos = REC.photos.filter(q => q !== p); recRender(); recCompose(); };
     const tg = document.createElement('div'); tg.className = 'rec-tags'; tg.textContent = p.tags.join(' · ');
+    cv.style.cursor = 'zoom-in'; cv.title = '눌러서 크게 보기'; cv.onclick = () => recZoom(cv);
     d.append(cv, x, tg); box.appendChild(d);
   });
+}
+/* 사진 크게 보기: 눌러서 열기 · 두 손가락으로 확대 · 두 번 탭하면 2.5배 · 끌어서 이동 */
+function recZoom(src){
+  const ov = document.createElement('div');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;touch-action:none;overflow:hidden';
+  const im = document.createElement('img'); im.src = src.toDataURL('image/jpeg', 0.92); im.alt = '분석 사진 크게 보기';
+  im.style.cssText = 'position:absolute;left:50%;top:50%;max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none';
+  const cl = document.createElement('button'); cl.type = 'button'; cl.textContent = '×'; cl.setAttribute('aria-label', '닫기');
+  cl.style.cssText = 'position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:28px;line-height:44px;z-index:1';
+  const hint = document.createElement('div'); hint.textContent = '두 손가락으로 확대 · 두 번 탭하면 2.5배';
+  hint.style.cssText = 'position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#ccc;font-size:13px';
+  ov.append(im, cl, hint); document.body.appendChild(ov); ov.style.setProperty('display', 'block', 'important');
+  let sc = 1, tx = 0, ty = 0; const pts = new Map(); let st = null, lastTap = 0;
+  const draw = () => { im.style.transform = 'translate(calc(-50% + ' + tx + 'px), calc(-50% + ' + ty + 'px)) scale(' + sc + ')'; };
+  const clamp = () => { if (sc <= 1){ sc = 1; tx = ty = 0; return; } const mx = im.offsetWidth * (sc - 1) / 2 + 40, my = im.offsetHeight * (sc - 1) / 2 + 40; tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); };
+  draw();
+  const close = () => { ov.remove(); window.removeEventListener('popstate', onPop); };
+  const onPop = () => close();
+  try { history.pushState({recZoom:1}, ''); window.addEventListener('popstate', onPop); } catch(e){}
+  cl.onclick = e => { e.stopPropagation(); try { if (history.state && history.state.recZoom) history.back(); else close(); } catch(_){ close(); } };
+  ov.addEventListener('pointerdown', e => {
+    if (e.target === cl) return;
+    ov.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    const a = [...pts.values()];
+    if (a.length === 2) st = {d:Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), sc, tx, ty};
+    else { st = {x:e.clientX, y:e.clientY, tx, ty};
+      const now = Date.now(); if (now - lastTap < 300){ sc = sc > 1 ? 1 : 2.5; tx = ty = 0; clamp(); draw(); st = null; } lastTap = now; }
+  });
+  ov.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId) || !st) return; pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    const a = [...pts.values()];
+    if (a.length >= 2 && st.d){ sc = Math.max(1, Math.min(6, st.sc * Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) / st.d)); }
+    else if (a.length === 1 && st.x !== undefined){ tx = st.tx + e.clientX - st.x; ty = st.ty + e.clientY - st.y; }
+    clamp(); draw();
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size === 1){ const p = [...pts.values()][0]; st = {x:p.x, y:p.y, tx, ty}; } else if (!pts.size) st = null; };
+  ov.addEventListener('pointerup', up); ov.addEventListener('pointercancel', up);
+  ov.addEventListener('wheel', e => { e.preventDefault(); sc = Math.max(1, Math.min(6, sc * (e.deltaY < 0 ? 1.15 : 0.87))); clamp(); draw(); }, {passive:false});
 }
 // 전체 + 좌/우(또는 위/아래) 분할 탐지 → 가장자리에 잘린 장비도 크게 보고 찾음
 const EXT_ONLY = new Set(['ladder','scissor','debris','helmet','vest','forklift','roller','loader']);
@@ -3816,10 +3863,18 @@ async function recDetectTiled(c){
         if ((R > 150 && G < 110 && B < 110) || (R > 170 && G > 130 && B < 90)) r++; }
       return r / Math.max(1, n); } catch(e){ return 1; }
   };
+  // 붐 → 고소작업차: 고소차와 겹치는 붐은 같은 차의 팔이라 합치고, 포크레인·크레인이 없는 뚜렷한 붐은 고소작업차로 표시 (현장 붐장비는 대부분 고소차)
+  const bk = keep.filter(k => k.class === 'eq_bucket' && k.score >= 0.35);
+  for (let i = keep.length - 1; i >= 0; i--){
+    const b = keep[i]; if (b.class !== 'eq_boom') continue;
+    if (bk.some(k => iou(k.bbox, b.bbox) > 0.15)){ keep.splice(i, 1); continue; }
+    const dig = keep.some(k => /^eq_(excavator|crane|pump)$/.test(k.class) && k.score >= 0.4 && iou(k.bbox, b.bbox) > 0.1);
+    if (!dig && b.score >= 0.5 && !bk.length){ keep[i] = {class:'eq_bucket', score:b.score, bbox:b.bbox}; bk.push(keep[i]); }
+  }
   return keep.filter(b => {
     if (b.score < (FIN_MIN[b.class] || 0)) return false;
     if (b.class === 'eq_tbanner' && chevron(b.bbox) < 0.03) return false;
-    if (hasLift && /^eq_(boom|machine|loader|dump|crane|pump)$/.test(b.class) && b.score < 0.85) return false;   // 고소차 사진의 붐·차체 조각
+    if ((hasLift || bk.some(k => k.score >= 0.45)) && /^eq_(boom|machine|loader|dump|crane|pump)$/.test(b.class) && b.score < 0.85) return false;   // 고소차 사진의 붐·차체 조각
     if (b.class === 'eq_boom' && keep.some(k => k.class === 'eq_excavator' && k.score >= b.score - 0.1 && iou(k.bbox, b.bbox) > 0.1)) return false;   // 포크레인 팔을 붐으로
     if (b.class !== 'eq_excavator') return true;
     const rival = keep.filter(k => (k.class === 'eq_bucket' || k.class === 'eq_boom') && k.score >= 0.5 && iou(k.bbox, b.bbox) > 0.3);
