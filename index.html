@@ -1294,7 +1294,7 @@ function updateWeatherAlert(feel, wind, rain){
   <circle cx="60" cy="34" r="8" fill="#fff"/>
   <path d="M60 28v12M54 34h12" stroke="#FF7A00" stroke-width="3.2" stroke-linecap="round"/>
 </svg></span> 유안나 <span style="font-size:14px;color:#6a1b9a">유선 안전 나눔</span></h2>
-<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V45 · 우리 팀 안전 도우미 AI</div>
+<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V48 · 우리 팀 안전 도우미 AI</div>
 <div id="aiTabs"><button type="button" class="on" data-tab="form">📋 위험성 평가표</button><button type="button" data-tab="rec">📸 복구현장 위험성평가</button></div>
 <div class="form">
 
@@ -2336,7 +2336,7 @@ rfcRender();
   </section>
   <div class="jn-sec"><b>최근 기록</b><button type="button" class="jn-link" id="jnMore">전체 보기 ›</button></div>
   <div id="jnRecent"></div>
-  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V45</b></div>
+  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V48</b></div>
 </div>
 
 <div id="jnLog">
@@ -2630,6 +2630,8 @@ const SCENES = [
    p:['a photo taken standing in the middle of a busy multi-lane road with cars driving on both sides','a photo taken from the center of a busy road intersection full of moving cars']},
   {k:'road_edge', label:'도로 가장자리 차선', maps:['site_road_edge','risk_traffic'],
    p:['a photo of the edge of an asphalt road with lane markings and cars driving past','a photo of a roadside shoulder beside moving traffic lanes']},
+  {k:'narrow', label:'좁은 도로(1차로)', maps:['site_alley','risk_traffic'],
+   p:['a photo of a narrow single-lane road only wide enough for one car','a photo of a narrow winding mountain road with one lane and a guardrail']},
   {k:'alley', label:'골목길/농로/비포장', maps:['site_alley'],
    p:['a photo of a narrow alley between houses','a photo of an unpaved dirt road in farmland']},
   {k:'bridge', label:'교량/지하차도/터널', maps:['site_bridge'],
@@ -2678,6 +2680,8 @@ const OBJECTS = [
    p:['a photo of a wet road with puddles','a photo of a rainy street']},
   {k:'ice', label:'결빙/적설', maps:['risk_fall_over'], danger:'결빙 노면', todo:'아이젠·제설',
    p:['a photo of snow and ice on the ground']},
+  {k:'trip', label:'바닥 케이블·자재 (걸림·넘어짐)', maps:['risk_fall_over'], danger:'바닥 케이블·자재', todo:'케이블·자재 정리, 통로 확보',
+   p:['a photo of a coil of black cable lying on the road','a photo of cable reels and construction materials scattered on the ground at a work site','a photo of hoses and cables lying across a walkway']},
   {k:'fire', label:'가스용기/용접', maps:['risk_fire'], p:['a photo of a gas cylinder','a photo of welding with sparks']},
   {k:'cones', label:'컬러콘(안전시설) 확인', maps:[], info:true, p:['a photo of orange traffic cones on the road']}
 ];
@@ -3863,6 +3867,22 @@ async function recDetectTiled(c){
         if ((R > 150 && G < 110 && B < 110) || (R > 170 && G > 130 && B < 90)) r++; }
       return r / Math.max(1, n); } catch(e){ return 1; }
   };
+  // 고소차 하부 확대 재탐색: 고소차는 보이는데 아웃트리거가 없으면, 차 아래쪽만 잘라 크게 한 번 더 봄 (아웃트리거·바로 밑 받침대만 채택)
+  { const bt = keep.filter(k => k.class === 'eq_bucket' && k.score >= 0.45).sort((a, b) => b.score - a.score)[0];
+    if (bt && !keep.some(k => k.class === 'eq_outrigger' && k.score >= 0.4)){
+      const [bx, by, bw, bh] = bt.bbox, x0 = Math.max(0, bx - bw * 0.3), x1 = Math.min(W, bx + bw * 1.3), y0 = Math.max(0, by + bh * 0.6), y1 = Math.min(H, by + bh * 1.35);
+      if (x1 - x0 > 40 && y1 - y0 > 40){
+        const t = document.createElement('canvas'); t.width = Math.round(x1 - x0); t.height = Math.round(y1 - y0);
+        t.getContext('2d').drawImage(c, x0, y0, x1 - x0, y1 - y0, 0, 0, t.width, t.height);
+        try {
+          const r = (await eqRun(t, t.width, t.height, CFG.photoSize, L || MAIN)).map(b => ({class:b.class, score:b.score, bbox:[b.bbox[0] + x0, b.bbox[1] + y0, b.bbox[2], b.bbox[3]]}));
+          const ors = r.filter(b => b.class === 'eq_outrigger' && b.score >= 0.45);
+          ors.forEach(b => keep.push(b));
+          r.filter(b => b.class === 'eq_opad' && b.score >= 0.5 && ors.some(o => { const ocx = o.bbox[0] + o.bbox[2] / 2, pcx = b.bbox[0] + b.bbox[2] / 2, ob = o.bbox[1] + o.bbox[3];
+            return Math.abs(pcx - ocx) < Math.max(o.bbox[2], b.bbox[2]) * 0.8 && b.bbox[1] < ob + o.bbox[3] * 0.4 && b.bbox[1] + b.bbox[3] > ob - o.bbox[3] * 0.4; })).forEach(b => keep.push(b));
+        } catch(e){}
+      }
+    } }
   // 붐 → 고소작업차: 고소차와 겹치는 붐은 같은 차의 팔이라 합치고, 포크레인·크레인이 없는 뚜렷한 붐은 고소작업차로 표시 (현장 붐장비는 대부분 고소차)
   const bk = keep.filter(k => k.class === 'eq_bucket' && k.score >= 0.35);
   for (let i = keep.length - 1; i >= 0; i--){
@@ -3871,9 +3891,16 @@ async function recDetectTiled(c){
     const dig = keep.some(k => /^eq_(excavator|crane|pump)$/.test(k.class) && k.score >= 0.4 && iou(k.bbox, b.bbox) > 0.1);
     if (!dig && b.score >= 0.5 && !bk.length){ keep[i] = {class:'eq_bucket', score:b.score, bbox:b.bbox}; bk.push(keep[i]); }
   }
+  const coneBody = bb => {   // 박스 아래쪽 절반에서 주황·빨강 비율
+    try { const [x, y, w, h] = bb.map(Math.round), y2 = y + Math.floor(h / 2), hh = Math.max(1, Math.min(h - Math.floor(h / 2), H - y2));
+      const d = cx2.getImageData(Math.max(0, x), Math.max(0, y2), Math.max(1, Math.min(w, W - x)), hh).data; let o = 0, n = 0;
+      for (let i = 0; i < d.length; i += 8){ const R = d[i], G = d[i + 1], B = d[i + 2]; n++; if (R > 150 && G < 140 && B < 120 && R - G > 60) o++; }
+      return o / Math.max(1, n); } catch(e){ return 1; }
+  };
   return keep.filter(b => {
     if (b.score < (FIN_MIN[b.class] || 0)) return false;
     if (b.class === 'eq_tbanner' && chevron(b.bbox) < 0.03) return false;
+    if (b.class === 'eq_cones' && b.score < 0.7 && coneBody(b.bbox) < 0.08) return false;   // 컬러콘은 아래로 넓어지는 주황·빨강 몸통 (줄무늬 없어도 됨) → 몸통색이 거의 없으면 아웃트리거 다리 등 오탐
     if ((hasLift || bk.some(k => k.score >= 0.45)) && /^eq_(boom|machine|loader|dump|crane|pump)$/.test(b.class) && b.score < 0.85) return false;   // 고소차 사진의 붐·차체 조각
     if (b.class === 'eq_boom' && keep.some(k => k.class === 'eq_excavator' && k.score >= b.score - 0.1 && iou(k.bbox, b.bbox) > 0.1)) return false;   // 포크레인 팔을 붐으로
     if (b.class !== 'eq_excavator') return true;
@@ -3934,7 +3961,7 @@ async function recAnalyze(){
         const ex = ss.map(x => Math.exp(x - top)); const sum = ex.reduce((a, b) => a + b, 0);
         ex.forEach((x, j) => { const pr = x / sum; if (pr > 0.3){ const k = SCENES[j].k; agg.scene[k] = Math.max(agg.scene[k] || 0, pr); } });
         const bg = mx(IDX.bg);
-        ['wet','ice','power','transformer','telecom','manhole','trench','fire'].forEach(k => {
+        ['wet','ice','power','transformer','telecom','manhole','trench','fire','trip'].forEach(k => {
           const pr = sig(100 * (mx(IDX.obj[k]) - bg) - 1.5);
           if ((k === 'power') && mx(IDX.obj.telecom) >= mx(IDX.obj.power) - 0.003) return;
           if (pr >= 0.75){ agg.obj[k] = Math.max(agg.obj[k] || 0, pr); }
@@ -3957,6 +3984,7 @@ function recDraft(a){
   if (S_.road_center) add(env, '차로 내 작업구간(주행차량 통행)');
   else if (S_.road_edge) add(env, '도로측면 작업구간(차량 통행)');
   if (S_.alley) add(env, '소로/골목길');
+  if (S_.narrow) add(env, '좁은 도로(1차로) — 작업 시 차로 대부분 점용');
   if (S_.indoor) add(env, '건물 내부(구내) 작업');
   if (S_.bridge) add(env, '교량/지하차도 구간');
   if (S_.rooftop) add(env, '옥상 작업(추락 위험)');
@@ -3979,6 +4007,9 @@ function recDraft(a){
   if (mhWork) add(env, a.eq.blower || a.eq.gasdet ? '맨홀 작업(환기·가스측정 중)' : '맨홀 작업');
   else if (mh) add(env, '맨홀 작업', false);   // 맨홀이 보인다고 맨홀 작업은 아님 → 해당 시 직접 선택
   if (a.obj.trench) add(env, '굴착부 내 작업(굴착면 붕괴·주변 자재 전도 위험)');
+  // 바닥 케이블·자재: 보이면 넣고, 못 봤어도 작업구간(컬러콘+고소차/작업자)이면 넘어짐 주의를 의심 항목으로 제안
+  if (a.obj.trip) add(env, '작업구간 바닥 케이블·자재(걸림·넘어짐 주의)');
+  else if (a.eq.cones && (a.eq.bucket || a.person >= 1)) add(env, '작업구간 바닥 케이블·자재(걸림·넘어짐 주의)', true, true);
   if (a.eq.ladder) add(env, '사다리 작업');
   if (a.eq.closure) add(env, '접속함체 접속작업');
   if (a.eq.tower) add(env, '기지국 철탑/안테나 인접');
@@ -3987,6 +4018,8 @@ function recDraft(a){
   if (a.eq.pole && (a.eq.bucket || a.eq.boom || a.eq.ladder)) add(env, '전주 고소작업');
   // 해소방안
   const road = S_.road_center || S_.road_edge;
+  if (S_.narrow) add(fix, '차로 점용 구간 양방향 신호수 배치·교대 통행 유도');
+  if (a.obj.trip || (a.eq.cones && (a.eq.bucket || a.person >= 1))) add(fix, '바닥 케이블·자재는 작업구간 한쪽으로 정리해 통로 확보', true, !a.obj.trip);
   if (road){ add(fix, '신호수 배치하여 차량 저속주행·순차적 일방통행 유도'); add(fix, '방호차량 배치 및 컬러콘 설치로 작업구간 확보'); }
   if (S_.alley && !road) add(fix, '신호수 양단 배치');
   if (eqs.length || S_.site){ add(fix, '현장 작업팀 협조 후 유도자/신호수 통제로 작업공간 확보'); add(fix, '장비 작업반경 내 출입통제'); }
