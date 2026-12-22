@@ -1294,7 +1294,7 @@ function updateWeatherAlert(feel, wind, rain){
   <circle cx="60" cy="34" r="8" fill="#fff"/>
   <path d="M60 28v12M54 34h12" stroke="#FF7A00" stroke-width="3.2" stroke-linecap="round"/>
 </svg></span> 유안나 <span style="font-size:14px;color:#6a1b9a">유선 안전 나눔</span></h2>
-<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V53 · 우리 팀 안전 도우미 AI</div>
+<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V55 · 우리 팀 안전 도우미 AI</div>
 <div id="aiTabs"><button type="button" class="on" data-tab="form">📋 위험성 평가표</button><button type="button" data-tab="rec">📸 복구현장 위험성평가</button></div>
 <div class="form">
 
@@ -2336,7 +2336,7 @@ rfcRender();
   </section>
   <div class="jn-sec"><b>최근 기록</b><button type="button" class="jn-link" id="jnMore">전체 보기 ›</button></div>
   <div id="jnRecent"></div>
-  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V53</b></div>
+  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V55</b></div>
 </div>
 
 <div id="jnLog">
@@ -2730,7 +2730,7 @@ const EQX = [
   {k:'roller', label:'롤러', maps:['m_roller','risk_machine_hit']},
   {k:'loader', label:'건설장비(로더·소형굴착기)', maps:['risk_machine_hit'], min:0.6},
   {a:'loader'},
-  {k:'machine', label:'건설장비(포크레인 등)', maps:['risk_machine_hit'], min:0.35},
+  {k:'machine', label:'작업차·건설장비(고소차·포크레인 등)', maps:['risk_machine_hit'], min:0.35},
   {a:'boom'},
   {k:'ladder', label:'사다리', maps:['risk_ladder','risk_fall']},
   {k:'cones', label:'컬러콘(안전시설) 확인', maps:[], info:true, min:0.45},
@@ -2754,7 +2754,7 @@ const EQ_TRAINED = [
   {k:'bucket', label:'고소작업차(바가지차)', maps:['m_truck_lift','risk_fall'], min:0.35},
   {k:'crane', label:'크레인', maps:['m_crane','risk_machine_hit','risk_drop'], min:0.35},
   {k:'dump', label:'덤프트럭', maps:['m_dump','risk_machine_hit'], min:0.35},
-  {k:'machine', label:'건설장비(포크레인 등)', maps:['risk_machine_hit'], min:0.35},
+  {k:'machine', label:'작업차·건설장비(고소차·포크레인 등)', maps:['risk_machine_hit'], min:0.35},
   {k:'closure', label:'접속함체(접속작업)', maps:[], info:true, min:0.3},
   {k:'splicer', label:'융착기(접속작업)', maps:[], info:true, min:0.3},
   {k:'tower', label:'기지국 철탑/안테나', maps:['risk_fall'], min:0.35},
@@ -3348,7 +3348,7 @@ function draw(now){
   if (!S.sensor && now - S.t0 > 2500 && !S._noSensorMsg){ S._noSensorMsg = true; $('aiHint').innerHTML = '방향센서 미지원 – <b>' + CFG.fallbackSec + '초 동안 천천히</b> 한 바퀴 돌아주세요'; }
 }
 const KO = {eq_excavator:'포크레인', eq_crane:'크레인', eq_dump:'덤프', eq_forklift:'지게차', eq_bucket:'고소작업차', eq_roller:'롤러',
-  eq_loader:'로더', eq_pump:'펌프카', eq_ladder:'사다리', eq_cones:'컬러콘', eq_extinguisher:'소화기', eq_poleguard:'전주보호판', eq_flag:'신호깃발', eq_outrigger:'아웃트리거', eq_opad:'아웃트리거 받침대', eq_tbanner:'차량 부착 안전표지', eq_chock:'고임목', eq_blower:'송풍기·배풍기', eq_gasdet:'가스측정기', eq_baton:'경광봉', eq_manhole:'맨홀', eq_machine:'건설장비', eq_scissor:'고소작업대', eq_debris:'잔해', eq_sign:'입간판', eq_splicer:'융착기', eq_crane:'크레인', eq_cones:'컬러콘', eq_bucket:'고소작업차', eq_closure:'접속함체', eq_tower:'철탑', eq_rru:'중계기', eq_pole:'전주', eq_barrier:'방호벽·펜스', eq_robot:'에어로봇', eq_rack:'장비함', eq_boom:'붐장비', eq_helmet:'안전모', eq_vest:'안전조끼', car:'차량', truck:'트럭', bus:'버스', motorcycle:'오토바이', bicycle:'자전거', person:'사람', 'traffic light':'신호등', 'stop sign':'정지표지', 'fire hydrant':'소화전'};
+  eq_loader:'로더', eq_pump:'펌프카', eq_ladder:'사다리', eq_cones:'컬러콘', eq_extinguisher:'소화기', eq_poleguard:'전주보호판', eq_flag:'신호깃발', eq_outrigger:'아웃트리거', eq_opad:'아웃트리거 받침대', eq_tbanner:'차량 부착 안전표지', eq_chock:'고임목', eq_blower:'송풍기·배풍기', eq_gasdet:'가스측정기', eq_baton:'경광봉', eq_manhole:'맨홀', eq_machine:'작업차', eq_scissor:'고소작업대', eq_debris:'잔해', eq_sign:'입간판', eq_splicer:'융착기', eq_crane:'크레인', eq_cones:'컬러콘', eq_bucket:'고소작업차', eq_closure:'접속함체', eq_tower:'철탑', eq_rru:'중계기', eq_pole:'전주', eq_barrier:'방호벽·펜스', eq_robot:'에어로봇', eq_rack:'장비함', eq_boom:'붐장비', eq_helmet:'안전모', eq_vest:'안전조끼', car:'차량', truck:'트럭', bus:'버스', motorcycle:'오토바이', bicycle:'자전거', person:'사람', 'traffic light':'신호등', 'stop sign':'정지표지', 'fire hydrant':'소화전'};
 function drawRing(cov){
   const svg = $('aiRing'); if (!svg) return;
   if (!svg._built){
@@ -3914,6 +3914,15 @@ async function recDetectTiled(c){
       return r / Math.max(1, n); } catch(e){ return 1; }
   };
   // 고소차 하부 확대 재탐색: 고소차는 보이는데 아웃트리거가 없으면, 차 아래쪽만 잘라 크게 한 번 더 봄 (아웃트리거·바로 밑 받침대만 채택)
+  // 포크레인 ↔ 고소차 색 구분: 고소차는 흰색 트럭 차체, 소형 포크레인은 차체 전체가 진한 단색(청록·노랑·주황) + 흰색 거의 없음
+  const g2 = c.getContext('2d');
+  const bodyColor = bb => { try { const [x, y, w, h] = bb.map(Math.round), y2 = y + Math.floor(h * 0.4), hh = Math.max(1, Math.min(h - Math.floor(h * 0.4), H - y2));
+      const d = g2.getImageData(Math.max(0, x), Math.max(0, y2), Math.max(1, Math.min(w, W - x)), hh).data; let wt = 0, st2 = 0, n = 0;
+      for (let i = 0; i < d.length; i += 8){ const R = d[i], G = d[i + 1], B = d[i + 2], mx = Math.max(R, G, B), mn = Math.min(R, G, B); n++;
+        if (mn > 150 && mx - mn < 40) wt++; else if (mx - mn > 70 && mx > 120) st2++; }
+      return {wt:wt / n, st:st2 / n}; } catch(e){ return {wt:1, st:0}; } };
+  keep.forEach(k => { if (k.class !== 'eq_bucket' || k.score >= 0.7) return; const cc = bodyColor(k.bbox);
+    if (cc.wt < 0.05 && cc.st > 0.35){ k.class = 'eq_excavator'; k.score = Math.max(k.score, 0.5); } });
   if (REC.stage) REC.stage('고소차 하부 확대 확인', 0.65);
   { const bt = keep.filter(k => (k.class === 'eq_bucket' && k.score >= 0.4) || (k.class === 'eq_boom' && k.score >= 0.5)).sort((a, b) => b.score - a.score)[0];
     if (bt && !keep.some(k => k.class === 'eq_outrigger' && k.score >= 0.4)){
@@ -3944,7 +3953,12 @@ async function recDetectTiled(c){
       for (let i = 0; i < d.length; i += 8){ const R = d[i], G = d[i + 1], B = d[i + 2]; n++; if (R > 150 && G < 140 && B < 120 && R - G > 60) o++; }
       return o / Math.max(1, n); } catch(e){ return 1; }
   };
-  if (keep.some(k => k.class === 'eq_outrigger' && k.score >= 0.5)) keep.forEach(k => { if (k.class === 'eq_bucket' && k.score >= 0.4) k.sure = true; });   // 아웃트리거가 뚜렷하면 고소차 확정
+  if (keep.some(k => k.class === 'eq_outrigger' && k.score >= 0.5)) keep.forEach(k => { if (k.class === 'eq_bucket' && k.score >= 0.4) k.sure = true; });
+  // 애매하면 '작업차': 아웃트리거·흰 트럭 차체·높은 점수 중 하나도 없는 고소차는 고소차/포크레인을 단정하지 않음 (공통 대책만)
+  { const hasOr = keep.some(k => k.class === 'eq_outrigger' && k.score >= 0.45);
+    keep.forEach(k => { if (k.class !== 'eq_bucket' || k.sure || k.score >= 0.7 || hasOr) return;
+      if (bodyColor(k.bbox).wt >= 0.10) return;
+      k.class = 'eq_machine'; k.amb = true; }); }   // 아웃트리거가 뚜렷하면 고소차 확정
   const liftOK = keep.some(k => k.class === 'eq_bucket' && (k.score >= 0.4 || k.sure));
   keep.forEach(b => { b.sure = b.sure || b.score >= 0.6 || (/^eq_(outrigger|opad)$/.test(b.class) && liftOK && b.score >= 0.45); });   // 확실: 물음표·의심 없이 표시
   const yelVsRed = bb => {   // 노랑 ÷ 빨강·주황 비율 (경광봉은 빨강·주황, 아웃트리거는 노랑)
@@ -3954,14 +3968,15 @@ async function recDetectTiled(c){
       return yl / Math.max(1, o); } catch(e){ return 0; }
   };
   return keep.filter(b => {
-    if (b.score < (FIN_MIN[b.class] || 0)) return false;
+    if (!b.amb && b.score < (FIN_MIN[b.class] || 0)) return false;
     if (b.class === 'eq_tbanner' && chevron(b.bbox) < 0.03) return false;
     if (b.class === 'eq_cones' && b.score < 0.7 && coneBody(b.bbox) < 0.08) return false;
     if (b.class === 'eq_baton' && liftOK && yelVsRed(b.bbox) > 1.5) return false;
+    if (b.class === 'eq_closure' && keep.some(pp => pp.class === 'person' && pp.score >= 0.4 && b.bbox[1] + b.bbox[3] / 2 > pp.bbox[1] + pp.bbox[3] * 0.7 && b.bbox[0] + b.bbox[2] / 2 > pp.bbox[0] && b.bbox[0] + b.bbox[2] / 2 < pp.bbox[0] + pp.bbox[2] && b.bbox[2] < pp.bbox[2])) return false;   // 작업자 발밑의 '접속함체'는 신발 오탐
     if (b.class === 'eq_opad' && !keep.some(o => o.class === 'eq_outrigger' && o.score >= 0.35 && (() => {   // 받침대는 아웃트리거 발 바로 밑에만 (바닥 케이블 뭉치 등 오탐 제거)
       const ocx = o.bbox[0] + o.bbox[2] / 2, pcx = b.bbox[0] + b.bbox[2] / 2, ob = o.bbox[1] + o.bbox[3];
       return Math.abs(pcx - ocx) < Math.max(o.bbox[2], b.bbox[2]) * 0.8 && b.bbox[1] < ob + o.bbox[3] * 0.4 && b.bbox[1] + b.bbox[3] > ob - o.bbox[3] * 0.4 && b.bbox[2] < o.bbox[2] * 4; })())) return false;   // 경광봉은 빨강·주황 – 고소차 옆 노란 막대(아웃트리거)를 경광봉으로 본 오탐 제거   // 컬러콘은 아래로 넓어지는 주황·빨강 몸통 (줄무늬 없어도 됨) → 몸통색이 거의 없으면 아웃트리거 다리 등 오탐
-    if ((hasLift || bk.some(k => k.score >= 0.45)) && /^eq_(boom|machine|loader|dump|crane|pump)$/.test(b.class) && b.score < 0.85) return false;   // 고소차 사진의 붐·차체 조각
+    if (!b.amb && (hasLift || bk.some(k => k.score >= 0.45)) && /^eq_(boom|machine|loader|dump|crane|pump)$/.test(b.class) && b.score < 0.85) return false;   // 고소차 사진의 붐·차체 조각
     if (b.class === 'eq_boom' && keep.some(k => k.class === 'eq_excavator' && k.score >= b.score - 0.1 && iou(k.bbox, b.bbox) > 0.1)) return false;   // 포크레인 팔을 붐으로
     if (b.class !== 'eq_excavator') return true;
     const rival = keep.filter(k => (k.class === 'eq_bucket' || k.class === 'eq_boom') && k.score >= 0.5 && iou(k.bbox, b.bbox) > 0.3);
@@ -4108,9 +4123,9 @@ function recDraft(a){
   if (S_.bridge) add(env, '교량/지하차도 구간');
   if (S_.rooftop) add(env, '옥상 작업(추락 위험)');
   if (S_.slope) add(env, '비탈면/연약지반');
-  const eqNames = {excavator:'굴착기', crane:'크레인', boom:'크레인/고소작업차', dump:'덤프트럭', forklift:'지게차', bucket:'고소작업차', roller:'롤러', loader:'로더·소형굴착기', machine:'건설장비', scissor:'리프트(고소작업대)'};
+  const eqNames = {excavator:'굴착기', crane:'크레인', boom:'크레인/고소작업차', dump:'덤프트럭', forklift:'지게차', bucket:'고소작업차', roller:'롤러', loader:'로더·소형굴착기', machine:'작업차(고소차·포크레인)', scissor:'리프트(고소작업대)'};
   let eqs = Object.keys(a.eq).filter(k => eqNames[k]).sort((x, y) => a.eq[y] - a.eq[x]).map(k => eqNames[k]);
-  if (eqs.length > 1) eqs = eqs.filter(n => n !== '건설장비');
+  if (eqs.length > 1) eqs = eqs.filter(n => n !== '작업차(고소차·포크레인)');
   if (a.eq.bucket || a.eq.boom) eqs = eqs.filter(n => n !== '덤프트럭' && n !== '로더·소형굴착기');
   if (a.eq.bucket) eqs = eqs.filter(n => n !== '크레인/고소작업차');
   if (a.eq.debris) add(env, '철거자재·잔해 적치');
@@ -4159,6 +4174,7 @@ function recDraft(a){
     else if (a.eq.opad) add(fix, '아웃트리거 받침대 설치 확인 (아웃트리거 전개 확인 필요)', true, true);
     else add(fix, '⚠ 아웃트리거 전개 필수 – 사진에서 확인 안 됨, 전개·받침대 설치 여부 확인');
   } else if (a.eq.outrigger) add(fix, '아웃트리거 전개 확인' + (a.eq.opad ? ' · 받침대 설치 확인' : ''), true, !(a.sure && a.sure.outrigger));
+  if (a.eq.excavator) add(fix, '굴착 전 매설물(광케이블·가스관) 위치 확인 및 포크레인 회전반경 협착 주의');
   if (a.eq.closure) add(fix, '접속작업 공간 확보 및 작업자 보호구 착용');
   if (a.eq.tower) add(fix, '철탑 승탑 시 안전대 체결 및 전자파 구역 확인');
   if (a.eq.rru) add(fix, '옥상 끝단 접근통제 및 안전대 체결');
