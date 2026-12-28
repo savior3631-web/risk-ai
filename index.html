@@ -1294,7 +1294,7 @@ function updateWeatherAlert(feel, wind, rain){
   <circle cx="60" cy="34" r="8" fill="#fff"/>
   <path d="M60 28v12M54 34h12" stroke="#FF7A00" stroke-width="3.2" stroke-linecap="round"/>
 </svg></span> 유안나 <span style="font-size:14px;color:#6a1b9a">유선 안전 나눔</span></h2>
-<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V60 · 우리 팀 안전 도우미 AI</div>
+<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V61 · 우리 팀 안전 도우미 AI</div>
 <div id="aiTabs"><button type="button" class="on" data-tab="form">📋 위험성 평가표</button><button type="button" data-tab="rec">📸 복구현장 위험성평가</button></div>
 <div class="form">
 
@@ -2225,7 +2225,7 @@ rfcRender();
 
   <div class="rec-box">
     <label class="rec-l">ㅇ 환경 (주변 위험요인)</label>
-    <p class="rec-hint">눌러서 <b>넣기/빼기</b> · ✓ 표시만 보고서에 들어가요 · <span style="background:#FFEFB3;padding:0 4px;border-radius:4px">노란 [의심]</span>은 안나가 아직 헷갈리는 항목이라 빼 둔 상태예요. 맞으면 눌러서 넣으세요</p>
+    <p class="rec-hint">눌러서 <b>넣기/빼기</b> · ✓ 표시만 보고서에 들어가요 · <span style="background:#FFEFB3;padding:0 4px;border-radius:4px">노란 [확인 필요]</span>은 안나가 아직 헷갈리는 항목이라 빼 둔 상태예요. 맞으면 눌러서 넣으세요</p>
     <div class="rec-sel" id="recEnvSel" data-k="env"><span class="rec-empty">사진을 분석하면 안나가 찾은 항목이 여기에 나와요</span></div>
     <div class="rec-more">자주 쓰는 항목</div>
     <div class="rec-chips" data-k="env">
@@ -2336,7 +2336,7 @@ rfcRender();
   </section>
   <div class="jn-sec"><b>최근 기록</b><button type="button" class="jn-link" id="jnMore">전체 보기 ›</button></div>
   <div id="jnRecent"></div>
-  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V60</b><br><small style="opacity:.7">오픈소스 사용: D-FINE·transformers.js (Apache-2.0) · CLIP·onnxruntime (MIT)</small></div>
+  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V61</b><br><small style="opacity:.7">오픈소스 사용: D-FINE·transformers.js (Apache-2.0) · CLIP·onnxruntime (MIT)</small></div>
 </div>
 
 <div id="jnLog">
@@ -2784,7 +2784,7 @@ const EQ_TRAINED = [
 /* D-FINE 클래스표 — 순서는 dfine.onnx 학습 때(CLS)와 같아야 함 */
 const DF_SIZE = 512;
 const DF_CLS = ['person','helmet','vest','cones','sign','bucket','excavator','car','outrigger','opad','manhole','robot','blower','gasdet','chock','tbanner','baton','flag','barrier','ladder','poleguard','closure'];
-const DF_MIN = {helmet:0.6, vest:0.5, cones:0.5, sign:0.45, bucket:0.4, excavator:0.55, outrigger:0.4, opad:0.4, manhole:0.4, robot:0.4, blower:0.4, gasdet:0.4, chock:0.4, tbanner:0.45, baton:0.45, flag:0.45, barrier:0.45, ladder:0.5, poleguard:0.5, closure:0.5};   // 이 점수 이상만 표시 (WEAK 항목은 아래 확실 기준 미만이면 '의심')
+const DF_MIN = {helmet:0.6, vest:0.5, cones:0.5, sign:0.45, bucket:0.5, excavator:0.55, outrigger:0.4, opad:0.4, manhole:0.4, robot:0.4, blower:0.4, gasdet:0.4, chock:0.4, tbanner:0.45, baton:0.45, flag:0.45, barrier:0.45, ladder:0.5, poleguard:0.5, closure:0.5};   // 이 점수 이상만 표시 (WEAK 항목은 아래 확실 기준 미만이면 '의심')
 /* 확실 기준: 학습에 안 쓴 정답지 53장에서 오탐이 거의 없던 점수 — 이 이상만 자동 체크 */
 const DF_SURE = {person:0.65, eq_cones:0.5, eq_vest:0.6, eq_helmet:0.7, eq_sign:0.7, eq_bucket:0.6, eq_excavator:0.6, eq_outrigger:0.7, eq_opad:0.7, eq_chock:0.65, eq_manhole:0.6, eq_robot:0.45, eq_blower:0.5, eq_gasdet:0.55, eq_tbanner:0.7, eq_baton:0.65, eq_flag:0.7, eq_barrier:0.7, eq_poleguard:0.7, eq_ladder:0.7, eq_closure:0.7};
 const EQ_DF = DF_CLS.map(k => (k === 'person' || k === 'car') ? {v:k, min:0.6} : Object.assign({}, EQX.find(e => e.k === k), {min:DF_MIN[k]}));
@@ -2898,7 +2898,7 @@ function loadExt(){
 // 오탐 정리: 차량 위 스티커·콘을 전주보호판으로, 고소작업차를 덤프·로더로 보는 경우 등
 // 화면 가장자리에 걸린 작은 조각 → 건설장비로 보지 않음 (흙더미·잘린 물체 오인)
 // 정답지 기준 아직 약한 항목 → 노란 네모·'의심' 표시, 자동 체크하지 않음 (참고용)
-const WEAK = new Set(['eq_outrigger','eq_opad','eq_chock','eq_blower','eq_gasdet','eq_flag','eq_baton','eq_robot','eq_barrier','eq_machine','eq_loader','eq_boom','eq_crane','eq_manhole','eq_sign','eq_tbanner','eq_poleguard','eq_ladder','eq_closure','eq_bucket']);
+const WEAK = new Set(['eq_outrigger','eq_opad','eq_chock','eq_blower','eq_gasdet','eq_flag','eq_baton','eq_robot','eq_barrier','eq_machine','eq_loader','eq_boom','eq_crane','eq_manhole','eq_sign','eq_tbanner','eq_poleguard','eq_ladder','eq_closure']);
 const isWeakKey = k => WEAK.has('eq_' + k.replace(/^o_/, ''));
 // 맨홀 작업 단서: 열린 맨홀이거나, 맨홀 바로 주변에 컬러콘이 놓여 있음
 function mhCue(L){
@@ -3268,9 +3268,10 @@ function handleDet(preds, t, vw){
     if (p.class === 'person' && p.score >= 0.4) persons++;
     if (p.class.startsWith('eq_')){
       const k = p.class.slice(3); if (seenEq.has(k)) return; seenEq.add(k);
-      const st = S.eq[k] || (S.eq[k] = {n:0, maxS:0, thumb:'', lastThumb:0});
+      const st = S.eq[k] || (S.eq[k] = {n:0, maxS:0, thumb:'', lastThumb:0, sureHits:0});
       if (p.score >= 0.3) st.n++;
       if (p.sure) st.ok = true;   // 사진 분석에서 확실히 확인된 항목 (예: 고소차 옆 아웃트리거)
+      if (!S.photoMode && p.score >= (DF_SURE[p.class] || 0.7) && ++st.sureHits >= 2) st.ok = true;   // 스캔: 확실 점수로 두 번 이상 보이면 확정
       if (!S.photoMode && RC_CLS.has(k) && p.score >= 0.3 && p.score < 0.8 && !st.ok) recheck(p, k);
       if (!S.photoMode && k === 'bucket' && p.score >= 0.45) huntOutrigger(p);
       if (p.score > st.maxS){
@@ -3555,7 +3556,7 @@ function showFindings(){
       roadCenter:fk('s_road_center'), narrow:fk('s_narrow'), mhWork, dark:false, fast:!S.photoMode || REC.mode === '빠른'})); }
   html += lastFindings.map((f, i) => {
     const mp = f.maps.length ? '→ ' + f.maps.map(labelOf).join(' · ') : (f.danger ? '→ 추가 위험요인: ' + f.danger : '참고 정보');
-    const tag = f.weak ? '<span class="ai-tag w">의심·참고</span>' : f.info ? '<span class="ai-tag i">' + (f.key === 'o_cones' ? '안전시설' : '참고') + '</span>' : f.level === 'high' ? '<span class="ai-tag h">감지</span>' : '<span class="ai-tag l">확인필요</span>';
+    const tag = f.weak ? '<span class="ai-tag w">확인 필요</span>' : f.info ? '<span class="ai-tag i">' + (f.key === 'o_cones' ? '안전시설' : '참고') + '</span>' : f.level === 'high' ? '<span class="ai-tag h">감지</span>' : '<span class="ai-tag l">확인필요</span>';
     return '<label class="ai-f' + (f.level === 'low' ? ' low' : '') + (f.weak ? ' weak' : '') + '"><input type="checkbox" data-i="' + i + '"' + (f.level === 'high' && !f.info && !f.weak ? ' checked' : '') + '>' +
       (f.thumb ? '<img class="ai-zoom" data-z="' + i + '" src="' + f.thumb + '" alt="" title="눌러서 크게 보기">' : '<div class="ai-ph">' + (f.key === 'traffic' ? '🚗' : f.key === 'leak' ? '⚡' : f.key === 'people' ? '🚶' : '⚠') + '</div>') +
       '<div class="ai-ft"><div class="ai-fl">' + esc(f.label) + tag + '</div><div class="ai-fm">' + esc(mp) + '<br><span style="color:#999">' + esc(f.why || '') + '</span></div>' +
@@ -3735,7 +3736,7 @@ async function startPhotos(files){
     kf.full = letterbox(c, 0, 0, W, H); kf.ground = letterbox(c, 0, H * 0.45, W, H * 0.55); S.pending += 2; flushQueue();
     if (detKind === 'dfine' || detKind === 'demo'){
       thumbSrc = c; t += 10000;
-      const preds = (await recDetectTiled(c)).filter(b => b.score >= (b.class.startsWith('eq_') ? 0.35 : b.class === 'person' ? 0.7 : 0.4));
+      const preds = recDedupe(await recDetectTiled(c)).filter(b => b.score >= (b.class.startsWith('eq_') ? 0.35 : b.class === 'person' ? 0.7 : 0.4));
       handleDet(preds, t, W);
       const veh = preds.filter(b => VEH[b.class] && b.score >= 0.55);
       const near = veh.filter(b => b.bbox[2] * b.bbox[3] >= W * H * 0.04 && b.bbox[1] + b.bbox[3] >= H * 0.55);   // 가까이 있는 차량만 (먼 도로 차량 제외)
@@ -3824,7 +3825,7 @@ async function recAdd(files){
   }
   recRender(); recCompose();
 }
-function recDrawPhoto(p, cv, withBoxes){
+function recDrawPhoto(p, cv, withBoxes, guess){
   const c = p.c, ctx = cv.getContext('2d');
   cv.width = c.width; cv.height = c.height; ctx.drawImage(c, 0, 0);
   if (!withBoxes || !p.boxes) return;
@@ -3832,7 +3833,7 @@ function recDrawPhoto(p, cv, withBoxes){
   p.boxes.forEach(b => {
     const wk = WEAK.has(b.cls) && !b.sure; const col = wk ? '#FFC400' : b.cls.startsWith('eq_') ? '#ff9100' : (b.cls === 'person' ? '#40c4ff' : '#ff5252');
     ctx.setLineDash(wk ? [lw * 4, lw * 2.5] : []); ctx.strokeStyle = col; ctx.strokeRect(b.x, b.y, b.w, b.h); ctx.setLineDash([]);
-    const t = KO[b.cls] || b.cls; /* 물음표 없음: 애매한 항목은 노란 점선 박스로만 구분 */ const tw = ctx.measureText(t).width + lw * 2;
+    const t = wk ? (guess ? '확인 필요 · 추측: ' + (KO[b.cls] || b.cls) : '확인 필요') : (KO[b.cls] || b.cls);   /* 애매한 건 이름 없이 '확인 필요' — 크게 볼 때만 추측 이름 */ const tw = ctx.measureText(t).width + lw * 2;
     ctx.fillStyle = col; ctx.fillRect(b.x, Math.max(0, b.y - lw * 9), tw, lw * 9);
     ctx.fillStyle = '#000'; ctx.fillText(t, b.x + lw, Math.max(lw * 7, b.y - lw * 2));
   });
@@ -3845,7 +3846,7 @@ function recRender(){
     const x = document.createElement('button'); x.type = 'button'; x.textContent = '×';
     x.onclick = () => { REC.photos = REC.photos.filter(q => q !== p); recRender(); recCompose(); };
     const tg = document.createElement('div'); tg.className = 'rec-tags'; tg.textContent = p.tags.join(' · ');
-    cv.style.cursor = 'zoom-in'; cv.title = '눌러서 크게 보기'; cv.onclick = () => recZoom(cv);
+    cv.style.cursor = 'zoom-in'; cv.title = '눌러서 크게 보기'; cv.onclick = () => { const z = document.createElement('canvas'); recDrawPhoto(p, z, true, true); recZoom(z); };
     d.append(cv, x, tg); box.appendChild(d);
   });
 }
@@ -3904,6 +3905,18 @@ async function recTiles(c, D){
     r.forEach(b => out.push({class:b.class, score:b.score, bbox:[b.bbox[0] + x, b.bbox[1] + y, b.bbox[2], b.bbox[3]]}));
   }
   return out;
+}
+/* 같은 물체에 박스가 겹치면 하나만: 같은 이름 박스가 70% 이상 다른 박스 안에 들어가면 점수 낮은 쪽 제거,
+   사람 박스가 다른 사람 2명 이상을 품으면(두 사람을 하나로 묶은 박스) 제거 */
+function recDedupe(arr){
+  const a = arr.slice().sort((p, q) => q.score - p.score), out = [];
+  const inter = (p, q) => Math.max(0, Math.min(p[0] + p[2], q[0] + q[2]) - Math.max(p[0], q[0])) * Math.max(0, Math.min(p[1] + p[3], q[1] + q[3]) - Math.max(p[1], q[1]));
+  for (const b of a){
+    const ar = b.bbox[2] * b.bbox[3];
+    if (out.some(o => o.class === b.class && (inter(o.bbox, b.bbox) > 0.7 * ar || inter(o.bbox, b.bbox) > 0.7 * o.bbox[2] * o.bbox[3]))) continue;
+    out.push(b);
+  }
+  return out.filter(b => b.class !== 'person' || out.filter(o => o !== b && o.class === 'person' && o.score >= 0.5 && inter(o.bbox, b.bbox) > 0.8 * o.bbox[2] * o.bbox[3]).length < 2);
 }
 async function recDetectTiled(c){
   const W = c.width, H = c.height;
@@ -4075,7 +4088,7 @@ async function recAnalyze(){
       p.tags = []; p.boxes = [];
       // ① 탐지 (고해상도)
       if (detKind === 'dfine'){
-        const preds = await recDetectTiled(p.c);
+        const preds = recDedupe(await recDetectTiled(p.c));
         preds.filter(b => b.score >= (b.class.startsWith('eq_') ? 0.35 : b.class === 'person' ? 0.7 : 0.4)).forEach(b => {
           p.boxes.push({cls:b.class, s:b.score, sure:!!b.sure, x:b.bbox[0], y:b.bbox[1], w:b.bbox[2], h:b.bbox[3]});
           if (b.class.startsWith('eq_')){ const k = b.class.slice(3); (agg.seen || (agg.seen = {}))[k] = 1; if (WEAK.has(b.class) && !b.sure) return; agg.eq[k] = Math.max(agg.eq[k] || 0, b.score); if (b.sure) (agg.sure || (agg.sure = {}))[k] = 1; }
@@ -4084,7 +4097,8 @@ async function recAnalyze(){
         { const c = mhCue(preds.filter(b => b.score >= 0.35)); if (c.open) agg.mhOpen = 1; if (c.cone) agg.mhCone = 1; }
         const per = p.boxes.filter(b => b.cls === 'person').length, veh = p.boxes.filter(b => VEH[b.cls]).length;
         agg.person = Math.max(agg.person, per); agg.veh = Math.max(agg.veh, veh);
-        [...new Set(p.boxes.map(b => KO[b.cls] || b.cls))].forEach(t => p.tags.push(t));
+        [...new Set(p.boxes.filter(b => !(WEAK.has(b.cls) && !b.sure)).map(b => KO[b.cls] || b.cls))].forEach(t => p.tags.push(t));
+        { const nw = p.boxes.filter(b => WEAK.has(b.cls) && !b.sure).length; if (nw) p.tags.push('확인 필요 ' + nw + '곳'); }
       }
       // 조도
       if (recBright(p.c) < 70){ agg.dark = true; p.tags.push('조도 낮음'); }
@@ -4254,7 +4268,7 @@ function recSelRender(){
     if (!REC.sel[k].length){ const e = document.createElement('span'); e.className = 'rec-empty'; e.textContent = k === 'env' ? '사진을 분석하면 안나가 찾은 항목이 여기에 나와요' : '사진을 분석하면 안나가 제안한 해소방안이 여기에 나와요'; box.appendChild(e); }
     REC.sel[k].forEach(x => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'rec-it' + (x.on ? ' on' : '') + (x.weak ? ' weak' : '');
-      b.textContent = (x.on ? '✓ ' : '+ ') + (x.weak ? '[의심] ' : '') + x.t; b.setAttribute('aria-pressed', x.on);
+      b.textContent = (x.on ? '✓ ' : '+ ') + (x.weak ? '[확인 필요] ' : '') + x.t; b.setAttribute('aria-pressed', x.on);
       b.onclick = () => { x.on = !x.on; recSelRender(); };
       box.appendChild(b);
     });
