@@ -1294,7 +1294,7 @@ function updateWeatherAlert(feel, wind, rain){
   <circle cx="60" cy="34" r="8" fill="#fff"/>
   <path d="M60 28v12M54 34h12" stroke="#FF7A00" stroke-width="3.2" stroke-linecap="round"/>
 </svg></span> 유안나 <span style="font-size:14px;color:#6a1b9a">유선 안전 나눔</span></h2>
-<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V61 · 우리 팀 안전 도우미 AI</div>
+<div style="font-size:12.5px;color:#666;margin:0 0 8px">현장 위험성 평가표(전송) V64 · 우리 팀 안전 도우미 AI</div>
 <div id="aiTabs"><button type="button" class="on" data-tab="form">📋 위험성 평가표</button><button type="button" data-tab="rec">📸 복구현장 위험성평가</button></div>
 <div class="form">
 
@@ -2336,7 +2336,7 @@ rfcRender();
   </section>
   <div class="jn-sec"><b>최근 기록</b><button type="button" class="jn-link" id="jnMore">전체 보기 ›</button></div>
   <div id="jnRecent"></div>
-  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V61</b><br><small style="opacity:.7">오픈소스 사용: D-FINE·transformers.js (Apache-2.0) · CLIP·onnxruntime (MIT)</small></div>
+  <div class="jn-foot">🔒 사진·영상은 폰 밖으로 나가지 않아요 · <b>V64</b><br><small style="opacity:.7">오픈소스 사용: D-FINE·transformers.js (Apache-2.0) · CLIP·onnxruntime (MIT)</small></div>
 </div>
 
 <div id="jnLog">
@@ -2784,9 +2784,9 @@ const EQ_TRAINED = [
 /* D-FINE 클래스표 — 순서는 dfine.onnx 학습 때(CLS)와 같아야 함 */
 const DF_SIZE = 512;
 const DF_CLS = ['person','helmet','vest','cones','sign','bucket','excavator','car','outrigger','opad','manhole','robot','blower','gasdet','chock','tbanner','baton','flag','barrier','ladder','poleguard','closure'];
-const DF_MIN = {helmet:0.6, vest:0.5, cones:0.5, sign:0.45, bucket:0.5, excavator:0.55, outrigger:0.4, opad:0.4, manhole:0.4, robot:0.4, blower:0.4, gasdet:0.4, chock:0.4, tbanner:0.45, baton:0.45, flag:0.45, barrier:0.45, ladder:0.5, poleguard:0.5, closure:0.5};   // 이 점수 이상만 표시 (WEAK 항목은 아래 확실 기준 미만이면 '의심')
+const DF_MIN = {helmet:0.6, vest:0.5, cones:0.5, sign:0.45, bucket:0.4, excavator:0.55, outrigger:0.4, opad:0.4, manhole:0.4, robot:0.4, blower:0.4, gasdet:0.4, chock:0.4, tbanner:0.45, baton:0.45, flag:0.45, barrier:0.45, ladder:0.5, poleguard:0.5, closure:0.5};   // 이 점수 이상만 표시 (WEAK 항목은 아래 확실 기준 미만이면 '의심')
 /* 확실 기준: 학습에 안 쓴 정답지 53장에서 오탐이 거의 없던 점수 — 이 이상만 자동 체크 */
-const DF_SURE = {person:0.65, eq_cones:0.5, eq_vest:0.6, eq_helmet:0.7, eq_sign:0.7, eq_bucket:0.6, eq_excavator:0.6, eq_outrigger:0.7, eq_opad:0.7, eq_chock:0.65, eq_manhole:0.6, eq_robot:0.45, eq_blower:0.5, eq_gasdet:0.55, eq_tbanner:0.7, eq_baton:0.65, eq_flag:0.7, eq_barrier:0.7, eq_poleguard:0.7, eq_ladder:0.7, eq_closure:0.7};
+const DF_SURE = {person:0.65, eq_cones:0.5, eq_vest:0.6, eq_helmet:0.7, eq_sign:0.7, eq_bucket:0.6, eq_excavator:0.7, eq_outrigger:0.7, eq_opad:0.7, eq_chock:0.65, eq_manhole:0.6, eq_robot:0.45, eq_blower:0.5, eq_gasdet:0.55, eq_tbanner:0.7, eq_baton:0.65, eq_flag:0.7, eq_barrier:0.7, eq_poleguard:0.7, eq_ladder:0.7, eq_closure:0.7};
 const EQ_DF = DF_CLS.map(k => (k === 'person' || k === 'car') ? {v:k, min:0.6} : Object.assign({}, EQX.find(e => e.k === k), {min:DF_MIN[k]}));
 const EQ = EQX;   // 라벨·규칙용 전체 항목표 (탐지는 EQ_DF)
 const EQ_BY = {}; EQX.concat(EQ).forEach(e => { if (e.k && !EQ_BY['eq_' + e.k]) EQ_BY['eq_' + e.k] = e; }); EQ.forEach(e => { if (e.k) EQ_BY['eq_' + e.k] = e; });
@@ -2898,7 +2898,7 @@ function loadExt(){
 // 오탐 정리: 차량 위 스티커·콘을 전주보호판으로, 고소작업차를 덤프·로더로 보는 경우 등
 // 화면 가장자리에 걸린 작은 조각 → 건설장비로 보지 않음 (흙더미·잘린 물체 오인)
 // 정답지 기준 아직 약한 항목 → 노란 네모·'의심' 표시, 자동 체크하지 않음 (참고용)
-const WEAK = new Set(['eq_outrigger','eq_opad','eq_chock','eq_blower','eq_gasdet','eq_flag','eq_baton','eq_robot','eq_barrier','eq_machine','eq_loader','eq_boom','eq_crane','eq_manhole','eq_sign','eq_tbanner','eq_poleguard','eq_ladder','eq_closure']);
+const WEAK = new Set(['eq_outrigger','eq_opad','eq_chock','eq_blower','eq_gasdet','eq_flag','eq_baton','eq_robot','eq_barrier','eq_machine','eq_loader','eq_boom','eq_crane','eq_manhole','eq_sign','eq_tbanner','eq_poleguard','eq_ladder','eq_closure','eq_excavator']);
 const isWeakKey = k => WEAK.has('eq_' + k.replace(/^o_/, ''));
 // 맨홀 작업 단서: 열린 맨홀이거나, 맨홀 바로 주변에 컬러콘이 놓여 있음
 function mhCue(L){
@@ -3833,7 +3833,7 @@ function recDrawPhoto(p, cv, withBoxes, guess){
   p.boxes.forEach(b => {
     const wk = WEAK.has(b.cls) && !b.sure; const col = wk ? '#FFC400' : b.cls.startsWith('eq_') ? '#ff9100' : (b.cls === 'person' ? '#40c4ff' : '#ff5252');
     ctx.setLineDash(wk ? [lw * 4, lw * 2.5] : []); ctx.strokeStyle = col; ctx.strokeRect(b.x, b.y, b.w, b.h); ctx.setLineDash([]);
-    const t = wk ? (guess ? '확인 필요 · 추측: ' + (KO[b.cls] || b.cls) : '확인 필요') : (KO[b.cls] || b.cls);   /* 애매한 건 이름 없이 '확인 필요' — 크게 볼 때만 추측 이름 */ const tw = ctx.measureText(t).width + lw * 2;
+    const t = wk ? '확인 필요' : (KO[b.cls] || b.cls);   /* 애매한 건 이름 없이 '확인 필요' — 크게 볼 때만 추측 이름 */ const tw = ctx.measureText(t).width + lw * 2;
     ctx.fillStyle = col; ctx.fillRect(b.x, Math.max(0, b.y - lw * 9), tw, lw * 9);
     ctx.fillStyle = '#000'; ctx.fillText(t, b.x + lw, Math.max(lw * 7, b.y - lw * 2));
   });
@@ -3913,7 +3913,7 @@ function recDedupe(arr){
   const inter = (p, q) => Math.max(0, Math.min(p[0] + p[2], q[0] + q[2]) - Math.max(p[0], q[0])) * Math.max(0, Math.min(p[1] + p[3], q[1] + q[3]) - Math.max(p[1], q[1]));
   for (const b of a){
     const ar = b.bbox[2] * b.bbox[3];
-    if (out.some(o => o.class === b.class && (inter(o.bbox, b.bbox) > 0.7 * ar || inter(o.bbox, b.bbox) > 0.7 * o.bbox[2] * o.bbox[3]))) continue;
+    if (out.some(o => o.class === b.class && inter(o.bbox, b.bbox) > 0.5 * Math.min(ar, o.bbox[2] * o.bbox[3]))) continue;
     out.push(b);
   }
   return out.filter(b => b.class !== 'person' || out.filter(o => o !== b && o.class === 'person' && o.score >= 0.5 && inter(o.bbox, b.bbox) > 0.8 * o.bbox[2] * o.bbox[3]).length < 2);
@@ -4001,6 +4001,11 @@ async function recDetectTiled(c){
     const dig = keep.some(k => /^eq_(excavator|crane|pump)$/.test(k.class) && k.score >= 0.4 && iou(k.bbox, b.bbox) > 0.1);
     if (!dig && b.score >= 0.5 && !bk.length){ keep[i] = {class:'eq_bucket', score:b.score, bbox:b.bbox}; bk.push(keep[i]); }
   }
+  const stripeYK = bb => {   // 전주보호판: 노랑 + 검정 줄무늬 비율 (버스정류장 표지판 같은 초록·흰 판은 탈락)
+    try { const [x, y, w, h] = bb.map(Math.round); const d = cx2.getImageData(Math.max(0, x), Math.max(0, y), Math.max(1, Math.min(w, W - x)), Math.max(1, Math.min(h, H - y))).data; let yl = 0, dk = 0, n = 0;
+      for (let i = 0; i < d.length; i += 8){ const R = d[i], G = d[i + 1], B = d[i + 2]; n++; if (R > 150 && G > 120 && B < 90 && R - B > 90) yl++; else if (R + G + B < 150) dk++; }
+      return Math.min(yl, dk) / Math.max(1, n); } catch(e){ return 1; }
+  };
   const coneBody = bb => {   // 박스 아래쪽 절반에서 주황·빨강 비율
     try { const [x, y, w, h] = bb.map(Math.round), y2 = y + Math.floor(h / 2), hh = Math.max(1, Math.min(h - Math.floor(h / 2), H - y2));
       const d = cx2.getImageData(Math.max(0, x), Math.max(0, y2), Math.max(1, Math.min(w, W - x)), hh).data; let o = 0, n = 0;
@@ -4021,8 +4026,12 @@ async function recDetectTiled(c){
         if (R > 150 && G < 140 && B < 120 && R - G > 60) o++; else if (R > 150 && G > 120 && B < 100 && Math.abs(R - G) < 70) yl++; }
       return yl / Math.max(1, o); } catch(e){ return 0; }
   };
+  const ctr = (o, b) => { const cx = o.bbox[0] + o.bbox[2] / 2, cy = o.bbox[1] + o.bbox[3] / 2; return cx > b.bbox[0] && cx < b.bbox[0] + b.bbox[2] && cy > b.bbox[1] && cy < b.bbox[1] + b.bbox[3]; };
   return keep.filter(b => {
     if (!b.amb && b.score < (FIN_MIN[b.class] || 0)) return false;
+    if (b.class === 'eq_poleguard' && (stripeYK(b.bbox) < 0.06 || b.bbox[2] > W * 0.08)) return false;   // 줄무늬 없는 판·넓은 박스는 전주보호판 아님
+    if (b.class === 'person' && keep.filter(k => k.class === 'eq_helmet' && k.score >= 0.5 && ctr(k, b)).length >= 2) return false;   // 두 사람을 하나로 묶은 박스
+    if (b.class === 'eq_ladder' && keep.some(k => /^eq_(excavator|machine)$/.test(k.class))) return false;   // 포크레인 현장의 버킷을 사다리로
     if (b.class === 'eq_tbanner' && chevron(b.bbox) < 0.03) return false;
     if (b.class === 'eq_cones' && b.score < 0.7 && coneBody(b.bbox) < 0.08) return false;
     if (b.class === 'eq_baton' && liftOK && yelVsRed(b.bbox) > 1.5) return false;

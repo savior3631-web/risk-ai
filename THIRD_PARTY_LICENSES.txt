@@ -242,3 +242,83 @@ Copyright 2018- The Hugging Face team. All rights reserved.
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+-------------------------------------------------------------------------------
+학습에 사용한 공개 사진 (위키미디어 공용) — 굴삭기 학습용
+라이선스: CC0 / 퍼블릭 도메인 / CC BY (BY-SA·NC 제외). CC BY 사진은 아래에 저작자와 출처를 표시함
+-------------------------------------------------------------------------------
+- CAT 302.5 mini excavator - Arlington, MA.jpg | CC0 | Daderot | https://commons.wikimedia.org/wiki/File:CAT_302.5_mini_excavator_-_Arlington,_MA.jpg
+- Case mini excavator - Arlington, MA.jpg | CC0 | Daderot | https://commons.wikimedia.org/wiki/File:Case_mini_excavator_-_Arlington,_MA.jpg
+- Case mini excavator 1 - Arlington, MA.jpg | CC0 | Daderot | https://commons.wikimedia.org/wiki/File:Case_mini_excavator_1_-_Arlington,_MA.jpg
+- Compact excavator accident.jpg | CC0 | PtiBzh | https://commons.wikimedia.org/wiki/File:Compact_excavator_accident.jpg
+- Grävmaskin - Ystad-2021.jpg | CC BY 3.0 | Foto: Jonn Leffmann | https://commons.wikimedia.org/wiki/File:Gr%C3%A4vmaskin_-_Ystad-2021.jpg
+- IHI IS 008 Mini Excavator back view.jpg | CC BY 4.0 | Renée Kools | https://commons.wikimedia.org/wiki/File:IHI_IS_008_Mini_Excavator_back_view.jpg
+- Mini-Excavator 2.jpg | CC BY 3.0 | Andrej Danković | https://commons.wikimedia.org/wiki/File:Mini-Excavator_2.jpg
+- Mini-Excavator 3.jpg | CC BY 3.0 | Andrej Danković | https://commons.wikimedia.org/wiki/File:Mini-Excavator_3.jpg
+- U25.jpg | Public domain | Ccolem02 | https://commons.wikimedia.org/wiki/File:U25.jpg
+- Unknown mini excavator - Arlington, MA.jpg | CC0 | Daderot | https://commons.wikimedia.org/wiki/File:Unknown_mini_excavator_-_Arlington,_MA.jpg
+- Unknown mini excavator - Arlington, MA - 2.jpg | CC0 | Daderot | https://commons.wikimedia.org/wiki/File:Unknown_mini_excavator_-_Arlington,_MA_-_2.jpg
+- Doosan DX350LC and CAT excavator - Arlington, MA.jpg | CC0 | Daderot | https://commons.wikimedia.org/wiki/File:Doosan_DX350LC_and_CAT_excavator_-_Arlington,_MA.jpg
+- Excavator side.jpg | CC0 | Wikideas1 | https://commons.wikimedia.org/wiki/File:Excavator_side.jpg
+- Excavator taken with Holga Camera.jpg | CC BY 4.0 | Jaroslav A. Polák | https://commons.wikimedia.org/wiki/File:Excavator_taken_with_Holga_Camera.jpg
+- Old excavator.jpg | CC BY 3.0 | Daniel Christensen (<a href="https://en.wikipedia.org/wiki/User_talk:Daniel_Christe | https://commons.wikimedia.org/wiki/File:Old_excavator.jpg
+- 20200509 Doosan DX160W.jpg | CC0 | Kahvilokki | https://commons.wikimedia.org/wiki/File:20200509_Doosan_DX160W.jpg
+- Doosan bagger.jpg | CC BY 2.0 | Christian Allinger | https://commons.wikimedia.org/wiki/File:Doosan_bagger.jpg
+- Doosan excavator in Afghanistan.JPG | Public domain | Derec Pierson, U.S. Army | https://commons.wikimedia.org/wiki/File:Doosan_excavator_in_Afghanistan.JPG
+- Doosan wheeled excavator.JPG | Public domain | Derec Pierson, U.S. Army | https://commons.wikimedia.org/wiki/File:Doosan_wheeled_excavator.JPG
+- Excavator, Doosan Heavy Industries & Construction, 2021052201.jpg | CC BY 3.0 | Huangdan2060 | https://commons.wikimedia.org/wiki/File:Excavator,_Doosan_Heavy_Industries_%26_Construction,_2021052201.jpg
+- Excavator, Doosan Heavy Industries & Construction, 2021052204.jpg | CC BY 3.0 | Huangdan2060 | https://commons.wikimedia.org/wiki/File:Excavator,_Doosan_Heavy_Industries_%26_Construction,_2021052204.jpg
+- Excavator, Doosan Heavy Industries & Construction, 2021052205.jpg | CC BY 3.0 | Huangdan2060 | https://commons.wikimedia.org/wiki/File:Excavator,_Doosan_Heavy_Industries_%26_Construction,_2021052205.jpg
+- Excavator, Doosan Heavy Industries & Construction, 2021052206.jpg | CC BY 3.0 | Huangdan2060 | https://commons.wikimedia.org/wiki/File:Excavator,_Doosan_Heavy_Industries_%26_Construction,_2021052206.jpg
+- Excavator, Doosan Heavy Industries & Construction, 2021052209.jpg | CC BY 3.0 | Huangdan2060 | https://commons.wikimedia.org/wiki/File:Excavator,_Doosan_Heavy_Industries_%26_Construction,_2021052209.jpg
+- 20200527 Hyundai Robex 210 LC-7.jpg | CC0 | Kahvilokki | https://commons.wikimedia.org/wiki/File:20200527_Hyundai_Robex_210_LC-7.jpg
+- Camp Humphreys Construction - Hyundai excavator.jpg | CC BY 2.0 | USAG- Humphreys | https://commons.wikimedia.org/wiki/File:Camp_Humphreys_Construction_-_Hyundai_excavator.jpg
+- Dipperfox SC 850 Pro Stump Auger Excavator Attachment.jpg | CC0 | TaaviAltpuu | https://commons.wikimedia.org/wiki/File:Dipperfox_SC_850_Pro_Stump_Auger_Excavator_Attachment.jpg
+- Hyundai 210LC-7A Rolex p1.JPG | CC0 | Alf van Beem | https://commons.wikimedia.org/wiki/File:Hyundai_210LC-7A_Rolex_p1.JPG
+- Hyundai Robex 55-3 excavator, Iceland.jpg | CC BY 3.0 | Marek Ślusarczyk (Tupungato) Photo gallery</ | https://commons.wikimedia.org/wiki/File:Hyundai_Robex_55-3_excavator,_Iceland.jpg
+- Hyundai excavator 215-VS.jpg | CC0 | Fumikas Sagisavas | https://commons.wikimedia.org/wiki/File:Hyundai_excavator_215-VS.jpg
+- Hyundai excavator 60-VS.jpg | CC0 | Fumikas Sagisavas | https://commons.wikimedia.org/wiki/File:Hyundai_excavator_60-VS.jpg
+- Hyundai excavators.jpg | Public domain | Chris Hoyler, U.S. Air Force | https://commons.wikimedia.org/wiki/File:Hyundai_excavators.jpg
+- Hyundai excavators 202105221.jpg | CC BY 3.0 | Huangdan2060 | https://commons.wikimedia.org/wiki/File:Hyundai_excavators_202105221.jpg
+- Moscow, Hyundai Robex 60W-95 excavator, Oct 2026 02.jpg | CC0 | Retired electrician | https://commons.wikimedia.org/wiki/File:Moscow,_Hyundai_Robex_60W-95_excavator,_Oct_2026_02.jpg
+- Moscow, Hyundai Robex 60W-95 excavator, Oct 2026 03.jpg | CC0 | Retired electrician | https://commons.wikimedia.org/wiki/File:Moscow,_Hyundai_Robex_60W-95_excavator,_Oct_2026_03.jpg
+- Moscow, Hyundai Robex 60W-95 excavator, Oct 2026 05.jpg | CC0 | Retired electrician | https://commons.wikimedia.org/wiki/File:Moscow,_Hyundai_Robex_60W-95_excavator,_Oct_2026_05.jpg
+- A Kubota KX080-4 excavator.jpg | CC0 | W.carter | https://commons.wikimedia.org/wiki/File:A_Kubota_KX080-4_excavator.jpg
+- Kubota KX057-5 Arlington, MA.jpg | CC0 | Daderot | https://commons.wikimedia.org/wiki/File:Kubota_KX057-5_Arlington,_MA.jpg
+- Kubota KX080-3 excavator, Saarbrucken 2011.JPG | CC0 | AlfvanBeem | https://commons.wikimedia.org/wiki/File:Kubota_KX080-3_excavator,_Saarbrucken_2011.JPG
+- Kubota excavator of Naval Mobile Construction Battalion 5.JPEG | Public domain | Joshua J. Wahl, U.S. Navy | https://commons.wikimedia.org/wiki/File:Kubota_excavator_of_Naval_Mobile_Construction_Battalion_5.JPEG
+
+-------------------------------------------------------------------------------
+학습에 사용한 공개 사진 (위키미디어 공용) — 사다리 학습용
+라이선스: CC0 / 퍼블릭 도메인 / CC BY (BY-SA·NC 제외)
+-------------------------------------------------------------------------------
+- '97-'02 Ford E-450 (Bell Canada).JPG | Public domain | Bull-Doser | https://commons.wikimedia.org/wiki/File:%2797-%2702_Ford_E-450_(Bell_Canada).JPG
+- Eingang Forum Duisburg.jpg | Public domain | ZebraDS | https://commons.wikimedia.org/wiki/File:Eingang_Forum_Duisburg.jpg
+- Gasshodukuri-minkaen18n3200.jpg | CC BY 2.5 | 663highland | https://commons.wikimedia.org/wiki/File:Gasshodukuri-minkaen18n3200.jpg
+- Jacob's Ladder in Delapidated Building.jpg | CC BY 4.0 | Jaroslav A. Polák | https://commons.wikimedia.org/wiki/File:Jacob%27s_Ladder_in_Delapidated_Building.jpg
+- January 2020 - Cannon Renewal Project (50672150948).jpg | Public domain | USCapitol from Washington, D.C., United States of America | https://commons.wikimedia.org/wiki/File:January_2020_-_Cannon_Renewal_Project_(50672150948).jpg
+- July 2020 - Cannon Renewal Project (50703481901).jpg | Public domain | USCapitol from Washington, D.C., United States of America | https://commons.wikimedia.org/wiki/File:July_2020_-_Cannon_Renewal_Project_(50703481901).jpg
+- Kentucky Airmen, Danish Defence forces conduct bilateral training (9747836).jpg | Public domain | U.S. Air National Guard photo by Master Sgt. Erich Smith | https://commons.wikimedia.org/wiki/File:Kentucky_Airmen,_Danish_Defence_forces_conduct_bilateral_training_(9747836).jpg
+- Ladder in front of a truck with a lot of tools in it.jpg | CC BY 2.0 | Shixart1985 | https://commons.wikimedia.org/wiki/File:Ladder_in_front_of_a_truck_with_a_lot_of_tools_in_it.jpg
+- Ladder in Front of a Wall (47145748521).jpg | CC BY 2.0 | Dejan Krsmanovic | https://commons.wikimedia.org/wiki/File:Ladder_in_Front_of_a_Wall_(47145748521).jpg
+- Ladder placed in the middle of nowhere.jpg | CC0 | Philsacor | https://commons.wikimedia.org/wiki/File:Ladder_placed_in_the_middle_of_nowhere.jpg
+- Ladder stands against wall in room during home renovation work.jpg | CC BY 2.0 | Shixart1985 | https://commons.wikimedia.org/wiki/File:Ladder_stands_against_wall_in_room_during_home_renovation_work.jpg
+- Ladder.webp | CC0 | Wikideas1 | https://commons.wikimedia.org/wiki/File:Ladder.webp
+- Leiter 20220621.stl | CC0 | PantheraLeo1359531 | https://commons.wikimedia.org/wiki/File:Leiter_20220621.stl
+- Leiter Bevel 20220621.stl | CC0 | PantheraLeo1359531 | https://commons.wikimedia.org/wiki/File:Leiter_Bevel_20220621.stl
+- Oia - panoramio - Emanuela Meme Giudic….jpg | CC BY 3.0 | Emanuela Meme Giudic… | https://commons.wikimedia.org/wiki/File:Oia_-_panoramio_-_Emanuela_Meme_Giudic%E2%80%A6.jpg
+- Old Miyaji House Azuchi Shiga pref Japan05s3.jpg | CC BY 2.5 | 663highland | https://commons.wikimedia.org/wiki/File:Old_Miyaji_House_Azuchi_Shiga_pref_Japan05s3.jpg
+- Photograph of the store at Enfield, bay 1 Wellcome L0011596.jpg | CC BY 4.0 | 저작자 표시 없음 | https://commons.wikimedia.org/wiki/File:Photograph_of_the_store_at_Enfield,_bay_1_Wellcome_L0011596.jpg
+- Pittsburgh G-20 closed.jpg | CC BY 2.0 | daveynin from United States | https://commons.wikimedia.org/wiki/File:Pittsburgh_G-20_closed.jpg
+- Red Mountain Trail No. 159 (28523305480).jpg | CC0 | Coconino National Forest | https://commons.wikimedia.org/wiki/File:Red_Mountain_Trail_No._159_(28523305480).jpg
+- Reetdach P7040048.JPG | CC BY 2.5 | Joachim Müllerchen | https://commons.wikimedia.org/wiki/File:Reetdach_P7040048.JPG
+- Reetdach P7040055.JPG | CC BY 2.5 | Joachim Müllerchen | https://commons.wikimedia.org/wiki/File:Reetdach_P7040055.JPG
+- Reetdach P7040063.JPG | CC BY 2.5 | Joachim Müllerchen | https://commons.wikimedia.org/wiki/File:Reetdach_P7040063.JPG
+- Rifleman on the Roof (8619632846).jpg | Public domain | Marines from Arlington, VA, United States | https://commons.wikimedia.org/wiki/File:Rifleman_on_the_Roof_(8619632846).jpg
+- San Francisco, California. With the the owner scheduled to be evacuated, a store front is boarded o . . . - NARA - 536043.jpg | Public domain | Dorothea Lange | https://commons.wikimedia.org/wiki/File:San_Francisco,_California._With_the_the_owner_scheduled_to_be_evacuated,_a_store_front_is_boarded_o_._._._-_NARA_-_536043.jpg
+- Seattle - Battery Street Tunnel under construction - 1953.jpg | CC BY 2.0 | Seattle City Engineering Department | https://commons.wikimedia.org/wiki/File:Seattle_-_Battery_Street_Tunnel_under_construction_-_1953.jpg
+- Stepladders at Tour de France 2015, Utrecht (19227981299).jpg | CC BY 2.0 | Sebastiaan ter Burg from Utrecht, The Netherlands | https://commons.wikimedia.org/wiki/File:Stepladders_at_Tour_de_France_2015,_Utrecht_(19227981299).jpg
+- Superbowl XLVII Stage in Jackson Square.jpg | CC BY 2.0 | Tulane Public Relations | https://commons.wikimedia.org/wiki/File:Superbowl_XLVII_Stage_in_Jackson_Square.jpg
+- Untitled - panoramio - Nika Dumba.jpg | CC BY 3.0 | Nika Dumba | https://commons.wikimedia.org/wiki/File:Untitled_-_panoramio_-_Nika_Dumba.jpg
+- Urban Irony - Flickr - judithjackson957.jpg | CC BY 2.0 | Judith Jackson | https://commons.wikimedia.org/wiki/File:Urban_Irony_-_Flickr_-_judithjackson957.jpg
+- Wärmedämmung Neubau Einfamilienhaus Nieders. 2020-4.jpg | Public domain | Bin im Garten | https://commons.wikimedia.org/wiki/File:W%C3%A4rmed%C3%A4mmung_Neubau_Einfamilienhaus_Nieders._2020-4.jpg
